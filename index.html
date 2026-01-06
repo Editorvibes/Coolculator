@@ -103,7 +103,7 @@ let currentInput = '';
 
 // Append value
 function appendValue(value) {
-  if (currentInput === '' && ['+', '-', '*', '/', '**', '%'].includes(value)) return;
+  if (currentInput === '' && ['+', '*', '/', '**', '%'].includes(value)) return;
   currentInput += value;
   display.textContent = currentInput;
 }
@@ -126,11 +126,8 @@ function factorial(n) {
 
 // Preprocess input for implicit multiplication
 function insertImplicitMultiplication(expr) {
-  // Number or closing parenthesis followed by an opening parenthesis
   expr = expr.replace(/(\d|\))\(/g, '$1*(');
-  // Closing parenthesis followed by number, pi, e, or function
   expr = expr.replace(/\)(\d|pi|e|Math\.\w+)/g, ')*$1');
-  // Number followed by function like 2sin(0)
   expr = expr.replace(/(\d)(sin|cos|tan|Math\.log|Math\.log10|Math\.sqrt)/g, '$1*$2');
   return expr;
 }
@@ -145,7 +142,14 @@ function calculateResult() {
 
     expr = insertImplicitMultiplication(expr);
     let result = eval(expr);
-    display.textContent = result;
+
+    // Check for secret number 6767
+    if (result === 6767) {
+      window.location.href = 'https://editorvibes.github.io/Game-Launcher/';
+      return;
+    }
+
+    display.textContent = parseFloat(result.toFixed(12));
     currentInput = result.toString();
   } catch {
     display.textContent = 'Error';
